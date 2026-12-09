@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "dask-dag-bench"
+version = "0.1.0"
+description = "Synthetic Dask DAG generator for evaluating task fusion and scheduling strategies"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "dask[complete]",
+    "distributed",
+    "numpy",
+    "pandas",
+    "matplotlib",
+    "graphviz",
+    "psutil",
+    "streamlit",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest",
+]
+
+[project.scripts]
+dask-dag-bench = "dask_dag_bench.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-v"
